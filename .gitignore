@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+backend/.env
+frontend/.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime artifacts
+backend/uploads/
+# System RSA keypair — generate locally on first API start; never commit private key.
+backend/config/system_rsa_private.json
+backend/config/system_rsa_public.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.cursor/
+
+# Test artifacts
+frontend/test-results/
+playwright-report/
+
+# Build outputs
+frontend/build/
+frontend/.cache/

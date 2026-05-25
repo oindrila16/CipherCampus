@@ -1,0 +1,208 @@
+/* Logged-in app - same light campus look as login / register */
+
+.app .main-shell {
+    position: relative;
+}
+
+.app .main-shell::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    left: var(--sidebar-w);
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(
+        165deg,
+        rgba(212, 234, 242, 0.28) 0%,
+        rgba(232, 244, 248, 0.12) 40%,
+        transparent 72%
+    );
+}
+
+.app .main-content,
+.app .dashboard-layout {
+    position: relative;
+    z-index: 1;
+}
+
+.app .message.sent .message-content {
+    background: rgba(107, 140, 174, 0.2) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border);
+}
+
+.app .message.received .message-content {
+    background: #fff !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* Dashboard - align hardcoded index.css blocks with auth palette */
+.app .dashboard-page-header,
+.app .dashboard-purpose.card-like,
+.app .recent-posts-widget,
+.app .stat-card,
+.app .hero-section {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+.app .dashboard-page-header h1,
+.app .dashboard-purpose h2,
+.app .hero-text h2,
+.app .widget-header h3 {
+    color: var(--text-primary) !important;
+}
+
+.app .dashboard-subtitle,
+.app .dashboard-purpose p,
+.app .hero-text p,
+.app .stat-card p {
+    color: var(--text-secondary) !important;
+}
+
+.app .role-pill {
+    background: var(--blush) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+.app .hero-text {
+    background: var(--blush) !important;
+    color: var(--text-secondary) !important;
+}
+
+.app .widget-header {
+    border-bottom-color: var(--border) !important;
+}
+
+.app .view-all-link,
+.app .dashboard-purpose a {
+    color: var(--accent-blue) !important;
+}
+
+.app .widget-post-card {
+    border-bottom-color: var(--border) !important;
+}
+
+.app .sidebar ul li a:hover,
+.app .sidebar ul li button:hover {
+    background: var(--blush) !important;
+}
+
+.app .vault-browse-help {
+    flex: 1 1 100%;
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.app .vault-folder-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.app .vault-file-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.app .vault-file-selected {
+    margin: 8px 0 12px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.app .upload-section input[type='file'] {
+    width: 100%;
+    margin: 0 0 8px !important;
+}
+
+.app .vault-folder-bar,
+.app .vault-create-folder,
+.app .upload-section,
+.app .documents-list {
+    margin-bottom: 20px;
+}
+
+.app .vault-create-folder h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+}
+
+.app .vault-create-folder-hint,
+.app .vault-upload-folder-note {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.app .vault-new-folder-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.app .vault-new-folder-form input {
+    flex: 1 1 200px;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 9px 11px !important;
+}
+
+.app .vault-add-folder-btn,
+.app .vault-folder-chip,
+.app .vault-folder-delete {
+    width: auto !important;
+    max-width: none;
+    margin-top: 0 !important;
+}
+
+.app .vault-add-folder-btn {
+    flex: 0 0 auto;
+    min-width: 130px;
+    padding: 9px 16px !important;
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: none !important;
+    font-weight: 600;
+}
+
+.app .vault-folder-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.app .vault-folder-chip-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.app .vault-search-row {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.app .vault-search-input {
+    width: 100%;
+    margin: 0 !important;
+}
+
+@media (max-width: 960px) {
+    .app .main-shell::before {
+        left: 0;
+    }
+}

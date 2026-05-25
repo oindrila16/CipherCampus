@@ -1,0 +1,294 @@
+.app {
+    position: relative;
+    isolation: isolate;
+}
+
+.animated-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Sky + soft sun glow baked in */
+.animated-background__sky {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 45% 35% at 78% 12%, rgba(255, 248, 230, 0.55) 0%, transparent 65%),
+        linear-gradient(180deg, #d8ecf4 0%, #eaf5f9 42%, #f6fbfc 100%);
+}
+
+.animated-background__mountains {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12%;
+    height: min(36vh, 300px);
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.animated-background__mountains-layer {
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 0;
+    width: 104%;
+    height: 100%;
+    display: block;
+}
+
+.animated-background__mountains-layer--far {
+    opacity: 0.8;
+    filter: blur(0.5px);
+    transform: translateY(6%);
+}
+
+.animated-background__mountains-layer--mid {
+    opacity: 0.88;
+    transform: translateY(3%);
+}
+
+.animated-background__mountains-layer--near {
+    opacity: 0.82;
+}
+
+.animated-background__scene-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 1;
+    will-change: transform;
+    width: min(1320px, 96vw);
+    max-height: 84vh;
+}
+
+.animated-background__scene-blend {
+    display: block;
+    width: 100%;
+    line-height: 0;
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 58%,
+        rgba(0, 0, 0, 0.85) 72%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 58%,
+        rgba(0, 0, 0, 0.85) 72%,
+        transparent 100%
+    );
+}
+
+.animated-background__scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 84vh;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.animated-background__clouds {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.animated-background__sun {
+    position: absolute;
+    top: 7%;
+    right: 10%;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9e8 0%, #f4d03f 42%, rgba(244, 208, 63, 0) 72%);
+    box-shadow: 0 0 48px rgba(244, 208, 63, 0.35);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.animated-background__cloud {
+    position: absolute;
+    left: 0;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+        24px 6px 0 -4px rgba(255, 255, 255, 0.5),
+        48px 3px 0 -6px rgba(255, 255, 255, 0.42),
+        -20px 8px 0 -6px rgba(255, 255, 255, 0.48);
+    will-change: transform;
+}
+
+.animated-background__bird {
+    position: absolute;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.animated-background__bird-icon {
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(80, 100, 115, 0.25));
+}
+
+.animated-background__butterfly {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 2px 4px rgba(100, 120, 130, 0.2));
+}
+
+.animated-background__balloon {
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform;
+    opacity: 0.96;
+}
+
+.animated-background__balloon-icon {
+    display: block;
+    filter: drop-shadow(0 5px 10px rgba(100, 120, 140, 0.22));
+}
+
+.animated-background__rainbow {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    width: min(420px, 55vw);
+    height: auto;
+    transform: translateX(-50%);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.animated-background__sparkle {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px rgba(255, 248, 232, 0.85));
+    transform: scale(1.2);
+}
+
+.animated-background__dandelion {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+.animated-background__paper-plane {
+    position: absolute;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.animated-background__kite {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.animated-background__mini-book {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Soft vignette - blends scene into page bottom */
+.animated-background__fade {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(246, 251, 252, 0.08) 0%,
+            transparent 32%,
+            transparent 52%,
+            rgba(244, 250, 252, 0.35) 78%,
+            rgba(244, 250, 252, 0.92) 100%
+        );
+    pointer-events: none;
+}
+
+/* Solid ground fill below faded scene - no hard cut-off */
+.animated-background::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: min(32vh, 280px);
+    z-index: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #f4fafc 72%
+    );
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .animated-background__mountains {
+        height: min(26vh, 180px);
+        bottom: 8%;
+    }
+
+    .animated-background__scene {
+        width: 100vw;
+        max-height: 60vh;
+    }
+
+    .animated-background__cloud {
+        height: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-background__scene-wrap {
+        animation: none !important;
+    }
+
+    .animated-background__mountains-layer--far,
+    .animated-background__mountains-layer--mid {
+        animation: none !important;
+    }
+
+    .animated-background__cloud,
+    .animated-background__bird,
+    .animated-background__butterfly,
+    .animated-background__balloon,
+    .animated-background__sparkle,
+    .animated-background__dandelion,
+    .animated-background__paper-plane,
+    .animated-background__kite,
+    .animated-background__mini-book,
+    .animated-background__drift-leaf,
+    .animated-background__sun {
+        display: none;
+    }
+}

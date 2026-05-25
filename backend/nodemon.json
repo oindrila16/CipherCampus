@@ -1,0 +1,6 @@
+{
+  "watch": ["*.js", "controllers", "routes", "middleware", "services", "crypto", "config"],
+  "ext": "js,json",
+  "delay": 1200,
+  "signal": "SIGTERM"
+}

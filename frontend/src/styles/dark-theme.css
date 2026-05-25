@@ -1,0 +1,487 @@
+/* Light theme overrides for index.css hardcoded values */
+
+input, textarea, select {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent-blue) !important;
+    box-shadow: var(--focus-ring) !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--surface) inset !important;
+    box-shadow: 0 0 0 30px var(--surface) inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+}
+
+button {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+button:hover:not(:disabled) {
+    background: var(--btn-hover) !important;
+    transform: translateY(-1px);
+}
+
+.sidebar-backdrop {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.ai-helpline-toggle {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: none !important;
+    width: auto !important;
+}
+
+.ai-helpline-header__actions button,
+.ai-helpline-quick button,
+.ai-helpline-input-row button[type='submit'] {
+    width: auto !important;
+}
+
+.nav-toggle,
+.layout-back-btn,
+.notif-bell,
+.mobile-user-chip,
+.resend-btn,
+.back-btn {
+    background: var(--blush) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.notif-bell:hover,
+.nav-toggle:hover,
+.layout-back-btn:hover,
+.mobile-user-chip:hover {
+    background: #fff !important;
+    color: var(--text-primary) !important;
+}
+
+.notif-row {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.notif-mark-all {
+    background: transparent !important;
+    color: var(--accent-blue) !important;
+    border: none !important;
+    width: auto !important;
+}
+
+.profile-menu-item {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    border: none !important;
+}
+
+.resend-btn, .back-btn {
+    background: var(--surface) !important;
+    color: var(--text-secondary) !important;
+}
+
+.error {
+    background: var(--err-bg) !important;
+    color: var(--err-text) !important;
+    border: 1px solid var(--err-border) !important;
+}
+
+.success {
+    background: var(--ok-bg) !important;
+    color: var(--ok-text) !important;
+    border: 1px solid var(--ok-border) !important;
+}
+
+.loading,
+.loading-text,
+.empty-text {
+    color: var(--text-muted) !important;
+}
+
+.login-card, .register-card {
+    background: var(--card) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+.login-card h1, .register-card h1,
+.login-card h2, .register-card h2,
+.login-card h3, .register-card h3 {
+    color: var(--text-primary) !important;
+}
+
+.otp-instruction {
+    color: var(--text-muted) !important;
+}
+
+.security-info {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+}
+
+.security-info p,
+.security-info li {
+    color: var(--text-secondary) !important;
+}
+
+.sidebar {
+    background: var(--surface) !important;
+    color: var(--text-secondary) !important;
+}
+
+.sidebar .logo {
+    border-bottom-color: var(--border) !important;
+}
+
+.sidebar .logo h2 {
+    color: var(--text-primary) !important;
+}
+
+.sidebar ul li a,
+.sidebar ul li button {
+    color: var(--text-secondary) !important;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li button:hover {
+    background: var(--btn-hover) !important;
+}
+
+.sidebar ul li a.active {
+    background: var(--card) !important;
+    color: var(--text-primary) !important;
+}
+
+.main-content header {
+    background: var(--card) !important;
+    box-shadow: var(--shadow-soft) !important;
+    border: 1px solid var(--border);
+}
+
+.main-content header h1,
+.dashboard-page-header h1,
+.feed-header h1,
+.messages-header-main h1,
+.documents-header h1,
+.admin-header h1,
+.reports-header h1 {
+    color: var(--text-primary) !important;
+}
+
+.main-content header p,
+.dashboard-subtitle,
+.feed-header p,
+.feed-lede,
+.messages-header-main p {
+    color: var(--text-secondary) !important;
+}
+
+.stat-card,
+.info-section,
+.card-surface,
+.create-post,
+.post-card,
+.document-card,
+.admin-report-item,
+.security-card,
+.recent-posts-widget,
+.dashboard-purpose,
+.widget-post-card,
+.upload-section,
+.documents-list,
+.profile-section,
+.reports-form-wrap {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+.stat-card h3,
+.info-section h2,
+.section-title,
+.create-post h3,
+.posts-list h3,
+.stat-card p,
+.post-content,
+.post-content p {
+    color: var(--text-secondary) !important;
+}
+
+.stat-number {
+    color: var(--text-primary) !important;
+}
+
+.info-section ul li {
+    border-bottom-color: var(--border) !important;
+    color: var(--text-secondary) !important;
+}
+
+.feed-header.page-intro {
+    border-bottom-color: var(--border) !important;
+}
+
+.post-author strong,
+.post-header strong {
+    color: var(--text-primary) !important;
+}
+
+.post-date,
+.message-time,
+.notif-time {
+    color: var(--text-muted) !important;
+}
+
+.you-badge {
+    background: var(--surface) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.feed-container .btn-primary {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: none !important;
+}
+
+.post-header {
+    border-bottom-color: var(--border) !important;
+}
+
+.post-badge, .message-badge, .security-badge {
+    background: var(--surface) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border);
+}
+
+.error-badge {
+    background: var(--err-bg) !important;
+    color: var(--err-text) !important;
+    border: 1px solid var(--err-border) !important;
+}
+
+.post-actions button,
+.download-btn,
+.share-btn,
+.delete-btn,
+.revoke-share-btn,
+.rotate-btn,
+.move-folder-btn,
+.preview-btn,
+.admin-tabs button {
+    background: var(--blush) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.post-actions button:hover {
+    background: var(--btn-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+.no-posts,
+.no-documents,
+.no-chat-selected {
+    background: var(--surface) !important;
+    color: var(--text-muted) !important;
+    border: 1px dashed var(--border);
+}
+
+.messages-layout {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.conversations-list {
+    background: var(--surface) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+.conversation-item:hover {
+    background: var(--btn-hover) !important;
+}
+
+.conversation-item.active {
+    background: var(--card) !important;
+    border-left: 3px solid var(--accent-blue);
+}
+
+.conversation-avatar {
+    background: var(--btn-bg) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border);
+}
+
+.conversation-info strong {
+    color: var(--text-primary) !important;
+}
+
+.conversation-info small {
+    color: var(--text-muted) !important;
+}
+
+.chat-area {
+    background: var(--card) !important;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.chat-header h3 {
+    color: var(--text-primary) !important;
+}
+
+.encryption-badge {
+    background: var(--surface) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border);
+}
+
+.message.sent .message-content {
+    background: var(--btn-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+.message.received .message-content {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border);
+}
+
+.message-composer {
+    border-top: 1px solid var(--border) !important;
+    background: var(--surface) !important;
+}
+
+.message-composer input,
+.message-composer .message-composer-textarea,
+.people-search-input {
+    background: var(--card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.send-btn {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+}
+
+.people-picker-list {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.people-picker-item:hover {
+    background: var(--btn-hover) !important;
+}
+
+.document-icon {
+    color: var(--text-muted);
+}
+
+.doc-access-badge,
+.doc-access-owned,
+.doc-access-shared {
+    background: var(--surface) !important;
+    color: var(--text-muted) !important;
+}
+
+.download-btn,
+.share-btn,
+.delete-btn,
+.revoke-share-btn,
+.rotate-btn {
+    background: var(--btn-bg) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.users-table td,
+.users-table th {
+    border-color: var(--border) !important;
+    color: var(--text-secondary) !important;
+}
+
+.users-table tr:hover td {
+    background: var(--surface) !important;
+}
+
+.admin-tabs button {
+    background: var(--btn-bg) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.admin-tabs button.active {
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid var(--accent-blue) !important;
+}
+
+.role-pill {
+    background: var(--surface) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border);
+}
+
+.view-all-link,
+.dashboard-purpose a {
+    color: var(--accent-blue) !important;
+}
+
+.integrity-warning {
+    background: var(--err-bg) !important;
+    color: var(--err-text) !important;
+}
+
+.message-integrity--ok {
+    color: var(--text-muted) !important;
+}
+
+.message-integrity--bad {
+    color: var(--err-text) !important;
+}
+
+.widget-header {
+    border-bottom: 1px solid var(--border);
+}
+
+.muted-text {
+    color: var(--text-muted) !important;
+}
+
+.info-box {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+    color: var(--text-secondary) !important;
+}
+
+.security-notice {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+}
+
+.status.pending { color: var(--accent-purple); }
+.status.reviewed { color: var(--accent-blue); }
+.status.resolved { color: var(--ok-text); }
+
+a {
+    color: var(--accent-blue);
+}
+
+a:hover {
+    color: var(--accent-purple);
+}

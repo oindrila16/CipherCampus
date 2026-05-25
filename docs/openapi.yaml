@@ -1,0 +1,535 @@
+openapi: 3.0.3
+info:
+  title: CipherCampus API
+  version: 1.1.0
+  description: |
+    Secure academic collaboration API. Auth uses JWT + server-side session rows (~1 hour);
+    many resources return ciphertext or integrity metadata.
+
+    **Feed visibility:** `public` posts are visible to all signed-in users; `friends` posts are
+    visible to the author and accepted friends only.
+
+    **AI helpline:** `POST /ai/chat` may return `source` values such as `openai`, `local_fallback`,
+    `vault_list`, or `document_summary`. File contents are never sent to the model.
+servers:
+  - url: /api
+    description: Same-origin (relative)
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      operationId: getHealth
+      responses:
+        '200':
+          description: Process is up
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  service: { type: string }
+                  liveness: { type: boolean }
+  /ready:
+    get:
+      summary: Readiness (MySQL + optional Redis)
+      operationId: getReady
+      responses:
+        '200':
+          description: Dependencies healthy
+        '503':
+          description: Dependency check failed
+  /auth/register:
+    post:
+      summary: Register user
+      operationId: register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username: { type: string }
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Validation or duplicate user
+  /auth/login:
+    post:
+      summary: Start login (password); sends OTP when configured
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: OTP challenge started
+        '401':
+          description: Invalid credentials
+  /posts:
+    get:
+      summary: List posts visible to the current user
+      description: |
+        Returns decrypted feed posts filtered by visibility and friendship.
+        Public posts and the viewer's own posts are always included; friends-only posts
+        from accepted friends are included.
+      operationId: listPosts
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Array of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Create post
+      operationId: createPost
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostWrite'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+                  postId: { type: integer }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /posts/{id}:
+    put:
+      summary: Update own post
+      operationId: updatePost
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PostId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostWrite'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+        '403':
+          description: Not owner
+        '404':
+          description: Not found
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    delete:
+      summary: Delete own post
+      operationId: deletePost
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PostId'
+      responses:
+        '200':
+          description: OK
+        '403':
+          description: Not owner
+        '404':
+          description: Not found
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends:
+    get:
+      summary: List accepted friends
+      operationId: listFriends
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Friends list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Friend'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends/discover:
+    get:
+      summary: Discover users you can add as friends
+      operationId: discoverFriends
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Users not already friends
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DiscoverUser'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends/requests/incoming:
+    get:
+      summary: List pending friend requests received
+      operationId: listIncomingFriendRequests
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Incoming requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FriendRequestIncoming'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends/requests/outgoing:
+    get:
+      summary: List pending friend requests sent
+      operationId: listOutgoingFriendRequests
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Outgoing requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FriendRequestOutgoing'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends/request:
+    post:
+      summary: Send a friend request
+      operationId: sendFriendRequest
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId]
+              properties:
+                userId:
+                  type: integer
+                  description: Target user id
+      responses:
+        '201':
+          description: Request sent
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+                  requestId: { type: integer }
+        '400':
+          description: Invalid request (self, duplicate, already friends)
+        '404':
+          description: User not found
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends/requests/{id}/accept:
+    post:
+      summary: Accept an incoming friend request
+      operationId: acceptFriendRequest
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendRequestId'
+      responses:
+        '200':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '400':
+          description: Request no longer pending
+        '403':
+          description: Only recipient may accept
+        '404':
+          description: Request not found
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends/requests/{id}/decline:
+    post:
+      summary: Decline an incoming friend request
+      operationId: declineFriendRequest
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendRequestId'
+      responses:
+        '200':
+          description: Declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '400':
+          description: Request no longer pending
+        '403':
+          description: Only recipient may decline
+        '404':
+          description: Request not found
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /friends/{userId}:
+    delete:
+      summary: Unfriend (remove accepted friendship)
+      operationId: removeFriend
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Friend user id to remove
+      responses:
+        '200':
+          description: Removed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '404':
+          description: Friendship not found
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /ai/chat:
+    post:
+      summary: AI Academic Helpline chat
+      description: |
+        Platform help and study questions. When OpenAI is unavailable, built-in help applies.
+        Vault inventory questions (`vault_list`) and document summaries (`document_summary`)
+        use filename metadata only.
+      operationId: aiChat
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AiChatRequest'
+      responses:
+        '200':
+          description: Assistant reply
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AiChatResponse'
+        '400':
+          description: Message missing or too long
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          description: Server error (may include fallback reply in body)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AiChatResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    PostId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    FriendRequestId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Friend request row id
+  responses:
+    Unauthorized:
+      description: Missing or invalid JWT / session
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+    PostVisibility:
+      type: string
+      enum: [public, friends]
+      default: public
+      description: |
+        `public` - visible to all signed-in users on the feed.
+        `friends` - visible to author and accepted friends only.
+    PostWrite:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+        tags:
+          type: string
+          description: Comma-separated tags (optional)
+        visibility:
+          $ref: '#/components/schemas/PostVisibility'
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        username:
+          type: string
+        content:
+          type: string
+        validIntegrity:
+          type: boolean
+        tags:
+          type: array
+          items:
+            type: string
+        visibility:
+          $ref: '#/components/schemas/PostVisibility'
+        created_at:
+          type: string
+          format: date-time
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+    Friend:
+      allOf:
+        - $ref: '#/components/schemas/UserSummary'
+        - type: object
+          properties:
+            friendsSince:
+              type: string
+              format: date-time
+    DiscoverUser:
+      allOf:
+        - $ref: '#/components/schemas/UserSummary'
+        - type: object
+          properties:
+            requestPending:
+              type: boolean
+              description: True if a pending request already exists between you and this user
+    FriendRequestIncoming:
+      type: object
+      properties:
+        id:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        from:
+          $ref: '#/components/schemas/UserSummary'
+    FriendRequestOutgoing:
+      type: object
+      properties:
+        id:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        to:
+          $ref: '#/components/schemas/UserSummary'
+    AiChatRequest:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          maxLength: 500
+        context:
+          type: object
+          properties:
+            page:
+              type: string
+              description: Current SPA route segment (e.g. dashboard, feed, documents)
+              example: documents
+        history:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            required: [role, content]
+            properties:
+              role:
+                type: string
+                enum: [user, assistant]
+              content:
+                type: string
+    AiChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+        source:
+          type: string
+          description: How the reply was produced
+          enum:
+            - openai
+            - local_fallback
+            - vault_list
+            - document_summary
+            - not_configured
+            - unavailable
+            - auth_error
+            - timeout
+        error:
+          type: string
+          description: Present on some error responses

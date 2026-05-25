@@ -1,0 +1,188 @@
+.friends-page {
+    max-width: 720px;
+}
+
+.friends-page__header {
+    margin-bottom: 16px;
+    padding: 20px;
+}
+
+.friends-page__header h1 {
+    margin-bottom: 8px;
+}
+
+.friends-page__header p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+.friends-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.friends-tab {
+    width: auto !important;
+    margin-top: 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.85rem !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+.friends-tab.is-active {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border-color: transparent !important;
+}
+
+.friends-tab__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #c45c5c;
+    color: #fff;
+    font-size: 0.7rem;
+}
+
+.friends-panel {
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.friends-panel h3 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+}
+
+.friends-panel__sub {
+    margin-top: 20px;
+}
+
+.friends-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.friends-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.friends-list__meta {
+    flex: 1;
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.friends-list__meta small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.friends-btn {
+    width: auto !important;
+    margin-top: 0 !important;
+    padding: 7px 12px !important;
+    font-size: 0.8rem !important;
+    border-radius: 8px !important;
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: none !important;
+}
+
+.friends-btn--muted {
+    background: var(--blush) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.friends-pending-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.friends-find-hint {
+    margin-bottom: 12px;
+}
+
+.post-visibility-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.post-visibility-badge--public {
+    background: rgba(107, 140, 174, 0.15);
+    color: var(--accent-blue);
+    border: 1px solid var(--border);
+}
+
+.post-visibility-badge--friends {
+    background: rgba(100, 160, 120, 0.15);
+    color: #3d6b52;
+    border: 1px solid rgba(100, 160, 120, 0.35);
+}
+
+.feed-visibility-row {
+    margin: 10px 0 12px;
+}
+
+.feed-visibility-row-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.feed-visibility-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.feed-visibility-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.feed-visibility-option input {
+    width: auto !important;
+    margin: 0 !important;
+}
