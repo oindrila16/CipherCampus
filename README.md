@@ -521,12 +521,3 @@ Full contract: [docs/openapi.yaml](docs/openapi.yaml). Many errors use **RFC 780
 - **Friends-only posts** hide content from non-friends on the feed API; they are not a separate encrypted channel per audience.
 - **AI helpline** does not read decrypted file bodies. Vault answers use **filenames and metadata** only. Cloud answers need a valid `OPENAI_API_KEY` and billing; otherwise built-in help applies.
 
----
-
-## Team / credits
-
-CipherCampus: CSE447 lab project. Update with your names and course IDs.
-
-## License
-
-Use your course or team license as appropriate.
